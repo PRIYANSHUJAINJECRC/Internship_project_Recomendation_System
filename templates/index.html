@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommendation System</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🎯 Recommendation System</h2>
+
+    <p class="subtitle">Enter your User ID to get personalized recommendations</p>
+
+    <form id="form">
+        <input type="number" name="user_id" placeholder="Enter User ID (e.g. 1)" required>
+        <button type="submit">Get Recommendations</button>
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+document.getElementById("form").onsubmit = async function(e) {
+    e.preventDefault();
+
+    let formData = new FormData(this);
+
+    let response = await fetch("/recommend", {
+        method: "POST",
+        body: formData
+    });
+
+    let data = await response.json();
+
+    if (data.error) {
+        document.getElementById("result").innerHTML =
+            "<span style='color:red'>" + data.error + "</span>";
+    } else {
+        document.getElementById("result").innerHTML =
+            "✨ Recommended Items: <br>" + data.recommendations.join(", ");
+    }
+};
+</script>
+
+</body>
+</html>
