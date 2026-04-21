@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Amazon Product Recommendation</h1>
+
+<form action="/recommend" method="post">
+    <input type="text" name="product" placeholder="Enter product name" required>
+    <button type="submit">Recommend</button>
+</form>
+
+{% if product %}
+    <h2>Recommendations for "{{ product }}"</h2>
+    <ul>
+        {% for item in recommendations %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+</body>
+</html>
